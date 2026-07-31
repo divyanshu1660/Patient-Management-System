@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package billing;
+
+option java_multiple_files = true;
+option java_package = "com.example.patientservice.billing.grpc";
+option java_outer_classname = "BillingProto";
+
+service BillingService {
+  rpc CreateBillingAccount (BillingAccountRequest) returns (BillingAccountResponse);
+  rpc GetBillingAccountByPatientId (BillingAccountByPatientIdRequest) returns (BillingAccountResponse);
+}
+
+message BillingAccountRequest {
+  int64 patient_id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message BillingAccountByPatientIdRequest {
+  int64 patient_id = 1;
+}
+
+message BillingAccountResponse {
+  int64 billing_account_id = 1;
+  int64 patient_id = 2;
+  string name = 3;
+  string email = 4;
+  string status = 5;
+  int64 created_at_millis = 6;
+}
